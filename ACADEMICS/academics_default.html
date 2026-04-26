@@ -1,0 +1,490 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Softcore University</title>
+  <style>
+    :root{
+      --primary-green:#2e7d32;
+      --cream:#fdf6e3;
+      --gold:#d4af37;
+      --ink:#222;
+      --muted:#666;
+      --shadow:rgba(0,0,0,0.12);
+    }
+
+    /* Reset / Base */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:"Segoe UI",system-ui,Roboto,"Helvetica Neue",Arial,sans-serif;
+      background:var(--cream);
+      color:var(--ink);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+    a{color:inherit}
+    img{max-width:100%;display:block}
+
+    /* Header */
+    header{
+      background:linear-gradient(180deg,var(--primary-green), #23632a);
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:14px 20px;
+      gap:16px;
+      position:relative;
+      z-index:1000;
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{height:56px;width:56px;border-radius:10px;background:#fff1;padding:4px;object-fit:cover}
+    header h1{margin:0;font-size:1.1rem;line-height:1;color:var(--gold)}
+    header .tagline{font-size:0.86rem;opacity:0.95;margin-top:4px;color:#fff;font-weight:500}
+
+    /* Navigation */
+    nav{display:flex;gap:14px;align-items:center;flex-wrap:nowrap}
+    nav ul{list-style:none;margin:0;padding:0;display:flex;gap:8px;align-items:center}
+    nav li{display:inline}
+    nav a{
+      color:#fff;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:8px;white-space:nowrap;
+      transition:background .12s;display:inline-block;
+    }
+    nav a:hover{background:rgba(255,255,255,0.08)}
+
+    .menu-toggle{
+      display:none;flex-direction:column;gap:4px;cursor:pointer;margin-left:8px;
+      background:transparent;border:0;padding:6px;border-radius:6px;
+    }
+    .menu-toggle:focus{outline:2px solid rgba(255,255,255,0.18)}
+    .menu-toggle span{width:22px;height:3px;background:#fff;border-radius:2px;display:block}
+
+    /* Floating overlay nav (mobile) */
+    header.nav-expanded nav {
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      width:auto;
+      position:fixed;
+      right:18px;
+      top:76px;
+      z-index:1200;
+      background:rgba(255,255,255,0.06);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding:12px;
+      border-radius:12px;
+      box-shadow:0 12px 40px rgba(0,0,0,0.32);
+      transform-origin:top right;
+      animation:floatIn .18s ease forwards;
+      border:1px solid rgba(255,255,255,0.08);
+    }
+    header.nav-expanded nav ul{flex-direction:column;gap:6px}
+    header.nav-expanded nav a{color:#fff;background:transparent}
+    header.nav-expanded::after{
+      content:'';position:fixed;right:36px;top:66px;width:10px;height:10px;
+      background:rgba(255,255,255,0.06);transform:rotate(45deg);z-index:1199;
+      border-left:1px solid rgba(255,255,255,0.04);border-top:1px solid rgba(255,255,255,0.04);
+    }
+    @keyframes floatIn{from { transform: translateY(-6px) scale(0.98); opacity:0; } to { transform: translateY(0) scale(1); opacity:1; }}
+
+    @media(min-width:981px){
+      header.nav-expanded nav{position:static;background:transparent;padding:0;box-shadow:none;border:0;transform:none;animation:none}
+      header.nav-expanded::after{display:none}
+    }
+
+    /* Search */
+    .search-wrap{margin:14px auto;max-width:960px;padding:0 18px}
+    .search-bar{display:flex;gap:8px;border:2px solid var(--primary-green);border-radius:30px;overflow:hidden;background:#fff}
+    .search-bar input{flex:1;border:0;padding:12px 16px;font-size:1rem;outline:none;background:transparent}
+    .search-bar button{background:var(--primary-green);color:#fff;border:0;padding:10px 18px;cursor:pointer;font-weight:700}
+    .search-info{text-align:center;margin-top:8px;font-size:0.95rem;color:var(--muted);min-height:1.1rem}
+
+    .search-match{
+      background: linear-gradient(90deg, rgba(212,175,55,0.18), rgba(212,175,55,0.06));
+      outline: 2px solid rgba(212,175,55,0.18);padding:0 2px;border-radius:3px;
+    }
+
+    /* Hero */
+    .hero{position:relative;text-align:center;margin-top:10px}
+    .hero img{width:100%;height:420px;object-fit:cover;border-bottom:6px solid rgba(0,0,0,0.04)}
+
+    /* Layout / Container */
+    .container{max-width:1200px;margin:34px auto;padding:0 20px 48px}
+    section h2{text-align:center;color:var(--primary-green);border-bottom:3px solid var(--gold);display:inline-block;margin:0 0 22px;padding-bottom:8px;font-size:1.2rem}
+
+    /* Cards, schools, etc. (kept from original) */
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-bottom:32px}
+    .card{background:#fff;border-radius:12px;padding:14px;box-shadow:0 6px 20px rgba(0,0,0,0.06);text-align:center}
+    .schools{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-bottom:32px}
+    .school-card{position:relative;background:linear-gradient(180deg,#fff,#fbfbfb);border-radius:14px;padding:20px 16px 22px;text-align:center;box-shadow:0 12px 36px rgba(0,0,0,0.06)}
+    .school-thumb{width:140px;height:140px;border-radius:18px;overflow:hidden;border:6px solid rgba(212,175,55,0.12);display:inline-block;transform:rotate(-2deg);box-shadow:0 12px 24px rgba(0,0,0,0.08)}
+    .ach-hero{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:18px;background:linear-gradient(90deg, rgba(46,125,50,0.06), rgba(212,175,55,0.03));padding:16px;border-radius:12px}
+    .ach-list{display:flex;flex-direction:column;gap:18px;margin-top:12px}
+    .ach-card{background:#fff;border-radius:12px;padding:16px;display:flex;gap:16px;align-items:flex-start;box-shadow:0 8px 30px rgba(0,0,0,0.06);flex-wrap:wrap}
+    .ach-photo{width:280px;height:170px;border-radius:10px;flex:0 0 280px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,0.08);border:4px solid rgba(212,175,55,0.08)}
+    .prog-tile{background:linear-gradient(180deg,#fff,#fcfcfc);border-radius:12px;padding:18px;box-shadow:0 8px 22px rgba(0,0,0,0.06);border-left:6px solid var(--primary-green)}
+
+    /* Footer */
+    footer{background:#123b21;color:#fff;padding:20px;text-align:center}
+    footer p{margin:6px 0;color:var(--gold);font-weight:700}
+
+    /* Responsive */
+    @media(max-width:980px){
+      .extras{grid-template-columns:1fr}
+      .notice-events{grid-template-columns:1fr}
+      .ach-hero{flex-direction:column;align-items:flex-start}
+      header{flex-direction:column;align-items:flex-start;gap:10px;padding:18px}
+      nav{display:none}
+      .menu-toggle{display:flex}
+    }
+    @media(max-width:700px){
+      .hero img{height:260px}
+      .school-thumb{width:110px;height:110px}
+      .ach-card{flex-direction:column;align-items:center}
+      .ach-photo{width:100%;height:240px;flex:1 1 auto}
+    }
+  .auto-style1 {
+	color: #FFCC00;
+}
+  .auto-style13 {
+	font-size: small;
+}
+  .auto-style14 {
+	font-family: "Times New Roman", Times, serif;
+}
+.auto-style15 {
+	font-weight: normal;
+	font-size: small;
+}
+.auto-style16 {
+	text-align: left;
+	margin-left: 200px;
+}
+  </style>
+</head>
+<body>
+  <header id="site-header">
+    <div class="brand">
+      <img alt="logo" src="../IMAGES/logo%20(2).png" width="56" height="56">
+      <div>
+        <h1 class="auto-style1" style="color: #FFCC00">Softcore University</h1>
+        <div class="tagline" style="color:#FFCC00">Empowering Minds, Building Futures</div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav aria-label="Primary navigation" id="primary-navigation">
+      <ul>
+        <li><a href="../index.html" class="auto-style1">Home</a></li>
+        <li><a href="../ABOUT/about_default.html" class="auto-style1">About</a></li>
+        <li><a href="academics_default.html" class="auto-style1">Academics</a></li>
+        <li><a href="../ADMISSION/admission_default.html" class="auto-style1">Admission</a></li>
+        <li><a href="../PORTAL/portal_default.html" class="auto-style1">Portal</a></li>
+        <li><a href="../LOCATION/location_default.html" class="auto-style1">Location</a></li>
+        <li><a href="../CONTACT/contact_default.html" class="auto-style1">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- Hamburger -->
+    <button class="menu-toggle" id="menu-toggle" aria-controls="primary-navigation" aria-expanded="false" title="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- SEARCH -->
+  <div class="search-wrap">
+    <div class="search-bar" role="search" aria-label="Search site content">
+      <input id="search-input" type="search" placeholder="Search the site (e.g. Library, Engineering, Apply)" aria-label="Search input">
+      <button id="search-btn" aria-label="Search button" title="Search">🔍</button>
+    </div>
+    <div id="search-info" class="search-info" aria-live="polite"></div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" aria-label="Hero">
+    <img src="../IMAGES/library.jpg" alt="Library image" width="1200" height="420">
+  </section>
+
+  <!-- MAIN -->
+  <main class="container">
+
+    <section aria-labelledby="campus-highlights">
+      <h2 id="campus-highlights">🌿 About Us</h2>
+      <div class="cards">
+        <div class="card">
+          <h3 style="color:rgb(0,128,0)">Mission</h3>
+          <p style="color:rgb(102,102,102);font-style:italic">To deliver industry-driven tech education that transforms students into ethical innovators.</p>
+        </div>
+        <div class="card">
+          <h3 style="color:rgb(0,128,0)">Vision</h3>
+          <p style="color:rgb(102,102,102);font-style:italic">To be East Africa's leading university for innovations and entrepreneurship by 2030.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="our-schools">
+      <h2 id="our-schools">🌟 Core Values 🌟</h2>
+      <div class="schools" id="schools">
+        <div class="school-card">
+          <figure class="school-thumb"><img src="../IMAGES/RUTH.jpg" alt="DVC Academics" width="140" height="140"></figure>
+          <h3>DVC Academics</h3>
+			"<em><span class="auto-style13">It is when we have dedication to 
+			duty that institution moves forward " <br>Prof. Ruth Wabwire</span></em></div>
+        <div class="school-card">
+          <figure class="school-thumb"><img src="../IMAGES/Peshy.jpg" alt="Registrar" width="140" height="140"></figure>
+          <h3>Registrar</h3>
+			<span class="auto-style14"><em><span class="auto-style15">"Academic 
+		Honesty is essential to the existence and integrity of an academic 
+		institution. The responsility for maintaining that integrity is shared 
+		by all members of the academic community"</span>&nbsp; <br>Proff: Penina Njoki<br> </em></span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="achievements">
+      <h2 id="achievements">🏆 What do we offer?</h2>
+      <h3>Undergraduate Programmes</h3>
+
+      <div class="ach-list" role="list">
+        <article class="ach-card" role="listitem">
+          <div class="ach-photo"><img src="../IMAGES/architecture_student.jpg" alt="" width="280" height="170"></div>
+          <div class="ach-content">
+            <h4>School of Engineering</h4>
+            <p><a class="cta" href="../ENG/engineering_default.html">View more</a></p>
+          </div>
+        </article>
+
+        <article class="ach-card" role="listitem">
+          <div class="ach-photo"><img src="../IMAGES/nursing.jpeg" alt="" width="280" height="170"></div>
+          <div class="ach-content">
+            <h4>School of Medicine</h4>
+            <p><a class="cta" href="../MED/med_default.html">View more</a></p>
+          </div>
+        </article>
+
+        <article class="ach-card" role="listitem">
+          <div class="ach-photo"><img src="../IMAGES/discussion.jpg" alt="" width="280" height="170"></div>
+          <div class="ach-content">
+            <h4>School of Business</h4>
+            <p><a class="cta" href="../BUS/bus_default.html">View more</a></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="news">
+      <h2 id="news">Programs & Training</h2>
+      <div class="notice-events">
+        <div class="notice">
+          <h3>TVET & Vocational Training</h3>
+          <ul style="color:var(--muted)">
+            <li>Technical Diploma in Automotive Technology</li>
+            <li>Certificate in Culinary Arts</li>
+            <li>Practical ICT and Networking Certificates</li>
+            <li>Welding, Carpentry and Construction Skills</li>
+          </ul>
+        </div>
+        <div class="events">
+          <h3>Postgraduate Programmes</h3>
+          <ul style="color:var(--muted)">
+            <li>MSc & MA (Engineering, Sciences, Management)</li>
+            <li>Master of Business Administration (MBA)</li>
+            <li>MEd & Teacher Leadership Programmes</li>
+            <li>Research Master's & Doctoral Degrees</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="extras">
+      <h2 id="extras">Connect & Explore</h2>
+      <div class="extras">
+        <div class="newsletter">
+          <strong>Join our Newsletter</strong>
+          <p style="color:var(--muted);margin:8px 0 0">Get admissions info, events and highlights straight to your inbox.</p>
+          <input id="newsletter-email" type="email" placeholder="you@example.com" aria-label="Your email">
+          <button id="newsletter-btn">Subscribe</button>
+          <div id="newsletter-msg" style="margin-top:10px;color:var(--muted);font-size:0.95rem"></div>
+        </div>
+
+        <aside class="side-card">
+          <div class="quick-links"><strong>Quick Links</strong>
+            <a href="admission/Admission_default.html">Apply Now</a>
+            <a href="ACADEMICS/academic_default.html">Academic Calendar</a>
+            <a href="portal/P_default.html">Student Portal</a>
+            <a href="Contact/Contact_default.html">Contact & Support</a>
+          </div>
+          <div style="height:12px"></div>
+          <div class="contact">
+            <strong>Contact</strong>
+            <p style="color:var(--muted)">Admissions: admissions@softcore.edu</p>
+            <p style="color:var(--muted)">Phone: +123 456 7890</p>
+            <p style="color:var(--muted)">Campus: 12 University Road</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Softcore University | All Rights Reserved</p>
+    <p>Follow us: Facebook | Twitter | LinkedIn</p>
+  </footer>
+
+  <script>
+    (function(){
+      var header = document.getElementById('site-header');
+      var toggle = document.getElementById('menu-toggle');
+      var nav = document.getElementById('primary-navigation');
+
+      // Ensure toggle is button for accessibility, then wire behavior
+      if (toggle && nav && header) {
+        toggle.addEventListener('click', function(){
+          var expanded = toggle.getAttribute('aria-expanded') === 'true';
+          toggle.setAttribute('aria-expanded', String(!expanded));
+          header.classList.toggle('nav-expanded');
+        });
+
+        // Close when nav link clicked (mobile)
+        nav.querySelectorAll('a').forEach(function(a){
+          a.addEventListener('click', function(){
+            if (window.matchMedia('(max-width:980px)').matches) {
+              header.classList.remove('nav-expanded');
+              toggle.setAttribute('aria-expanded','false');
+            }
+          });
+        });
+
+        // Close on Escape
+        document.addEventListener('keydown', function(e){
+          if (e.key === 'Escape' && header.classList.contains('nav-expanded')) {
+            header.classList.remove('nav-expanded');
+            toggle.setAttribute('aria-expanded','false');
+            toggle.focus();
+          }
+        });
+
+        // Close overlay on outside click (mobile)
+        document.addEventListener('click', function(e){
+          if (!header.classList.contains('nav-expanded')) return;
+          var withinHeader = header.contains(e.target);
+          var withinNav = nav.contains(e.target);
+          var isToggle = toggle.contains(e.target);
+          if (!withinHeader || (!withinNav && !isToggle && window.matchMedia('(max-width:980px)').matches)) {
+            header.classList.remove('nav-expanded');
+            toggle.setAttribute('aria-expanded','false');
+          }
+        });
+
+        // Reset on resize to desktop
+        window.addEventListener('resize', function(){
+          if (!window.matchMedia('(max-width:980px)').matches) {
+            header.classList.remove('nav-expanded');
+            toggle.setAttribute('aria-expanded','false');
+          }
+        });
+      }
+
+      // Search implementation (client-side highlight & scroll)
+      var input = document.getElementById('search-input');
+      var btn = document.getElementById('search-btn');
+      var info = document.getElementById('search-info');
+      var lastMatches = [];
+
+      function escRE(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+      function clearHighlights(){
+        if (!lastMatches || lastMatches.length === 0) return;
+        lastMatches.forEach(function(node){
+          var parent = node.parentNode;
+          if (!parent) return;
+          parent.replaceChild(document.createTextNode(node.textContent), node);
+          parent.normalize();
+        });
+        lastMatches = [];
+      }
+
+      function highlightMatches(term){
+        clearHighlights();
+        if (!term) { info.textContent = ''; return 0; }
+        var re = new RegExp('('+escRE(term)+')','ig');
+        // Elements to search inside
+        var nodes = Array.prototype.slice.call(document.querySelectorAll('main h1, main h2, main h3, main h4, main p, main li, main a, .card, .school-card, .prog-tile, .why-box'));
+        var count = 0;
+        nodes.forEach(function(el){
+          if (!el || !el.childNodes) return;
+          var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false);
+          var toReplace = [];
+          while(walker.nextNode()){
+            var tn = walker.currentNode;
+            if (tn.nodeValue && re.test(tn.nodeValue)) toReplace.push(tn);
+          }
+          toReplace.forEach(function(tn){
+            var frag = document.createDocumentFragment();
+            var parts = tn.nodeValue.split(re);
+            for (var i=0;i<parts.length;i++){
+              if (parts[i] === '') continue;
+              if (i%2===0) frag.appendChild(document.createTextNode(parts[i]));
+              else {
+                var sp = document.createElement('span');
+                sp.className = 'search-match';
+                sp.textContent = parts[i];
+                frag.appendChild(sp);
+                lastMatches.push(sp);
+                count++;
+              }
+            }
+            tn.parentNode.replaceChild(frag, tn);
+          });
+        });
+        return count;
+      }
+
+      function doSearch(){
+        var term = input.value.trim();
+        if (!term) { clearHighlights(); info.textContent = 'No search term — cleared highlights.'; return; }
+        var total = highlightMatches(term);
+        if (total > 0) {
+          info.textContent = total + ' match' + (total>1?'es':'') + ' found.';
+          if (lastMatches.length) {
+            lastMatches[0].scrollIntoView({behavior:'smooth', block:'center'});
+            lastMatches[0].style.transition = 'box-shadow .28s ease';
+            lastMatches[0].style.boxShadow = '0 6px 20px rgba(212,175,55,0.18)';
+            setTimeout(function(){ if (lastMatches[0]) lastMatches[0].style.boxShadow = ''; }, 900);
+          }
+        } else {
+          info.textContent = 'No matches found.';
+        }
+      }
+
+      if (btn && input) {
+        btn.addEventListener('click', function(e){ e.preventDefault(); doSearch(); });
+        input.addEventListener('keydown', function(e){
+          if (e.key === 'Enter') { e.preventDefault(); doSearch(); }
+          else if (e.key === 'Escape') { input.value=''; clearHighlights(); info.textContent=''; }
+        });
+      }
+
+      // Simple newsletter feedback (keeps original behavior intact)
+      var newsBtn = document.getElementById('newsletter-btn');
+      var newsEmail = document.getElementById('newsletter-email');
+      var newsMsg = document.getElementById('newsletter-msg');
+      if (newsBtn && newsEmail && newsMsg) {
+        newsBtn.addEventListener('click', function(){
+          var em = newsEmail.value.trim();
+          if (!em || !/^\S+@\S+\.\S+$/.test(em)) { newsMsg.textContent = 'Please enter a valid email.'; return; }
+          newsMsg.textContent = 'Subscribed — thank you!';
+          newsEmail.value = '';
+        });
+      }
+
+    })();
+  </script>
+</body>
+</html>

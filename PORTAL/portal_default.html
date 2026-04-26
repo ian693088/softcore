@@ -1,0 +1,233 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Portal - Softcore University</title>
+
+<style>
+:root{
+  --green:#2e7d32;
+  --cream:#fdf6e3;
+  --gold:#d4af37;
+}
+
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:var(--cream);
+}
+
+/* AUTH */
+.auth-container{
+  max-width:350px;
+  margin:80px auto;
+  background:#fff;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.1);
+  text-align:center;
+}
+.auth-container input{
+  width:100%;
+  padding:10px;
+  margin:10px 0;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+.auth-container button{
+  width:100%;
+  padding:10px;
+  background:var(--green);
+  color:#fff;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+}
+.link{color:var(--green);cursor:pointer;font-weight:bold}
+
+/* DASHBOARD */
+.dashboard{
+  display:none;
+}
+
+header{
+  background:var(--green);
+  color:#fff;
+  padding:15px;
+  display:flex;
+  justify-content:space-between;
+}
+
+.container{
+  padding:20px;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:15px;
+}
+
+.card{
+  background:#fff;
+  padding:20px;
+  border-radius:10px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.logout{
+  background:red;
+  color:#fff;
+  padding:6px 12px;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- AUTH -->
+<div class="auth-container" id="auth">
+  <h2 id="form-title">Register</h2>
+
+  <div id="register-box">
+    <input type="text" id="reg-user" placeholder="Username">
+    <input type="password" id="reg-pass" placeholder="Password">
+    <button onclick="register()">Register</button>
+    <p>Already have account? <span class="link" onclick="showLogin()">Login</span></p>
+  </div>
+
+  <div id="login-box" style="display:none;">
+    <input type="text" id="log-user" placeholder="Username">
+    <input type="password" id="log-pass" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <p>No account? <span class="link" onclick="showRegister()">Register</span></p>
+  </div>
+
+  <p id="msg"></p>
+</div>
+
+<!-- DASHBOARD -->
+<div class="dashboard" id="dashboard">
+
+<header>
+  <h3>Student Portal</h3>
+  <button class="logout" onclick="logout()">Logout</button>
+</header>
+
+<div class="container">
+
+  <h2>Welcome, <span id="user-name"></span> 🎓</h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>📘 Units</h3>
+      <p>Electrical Machines</p>
+      <p>Control Systems</p>
+      <p>Digital Electronics</p>
+    </div>
+
+    <div class="card">
+      <h3>💰 Fees</h3>
+      <p>Status: <b>Pending</b></p>
+      <p>Balance: KES 45,000</p>
+    </div>
+
+    <div class="card">
+      <h3>📊 GPA</h3>
+      <p>Current GPA: <b>3.45</b></p>
+    </div>
+
+    <div class="card">
+      <h3>👤 Profile</h3>
+      <p>Name: <span id="profile-name"></span></p>
+      <p>Course: BSc Electrical Engineering</p>
+      <p>Year: 3</p>
+    </div>
+
+  </div>
+
+</div>
+</div>
+
+<script>
+
+// SWITCH FORMS
+function showLogin(){
+  document.getElementById("register-box").style.display="none";
+  document.getElementById("login-box").style.display="block";
+  document.getElementById("form-title").innerText="Login";
+}
+
+function showRegister(){
+  document.getElementById("register-box").style.display="block";
+  document.getElementById("login-box").style.display="none";
+  document.getElementById("form-title").innerText="Register";
+}
+
+// REGISTER
+function register(){
+  let u=document.getElementById("reg-user").value;
+  let p=document.getElementById("reg-pass").value;
+  let msg=document.getElementById("msg");
+
+  if(!u || !p){
+    msg.innerText="Fill all fields";
+    msg.style.color="red";
+    return;
+  }
+
+  let users=JSON.parse(localStorage.getItem("users"))||[];
+
+  if(users.find(x=>x.u===u)){
+    msg.innerText="User exists";
+    msg.style.color="red";
+    return;
+  }
+
+  users.push({u,p});
+  localStorage.setItem("users",JSON.stringify(users));
+
+  msg.innerText="Registered! Login now";
+  msg.style.color="green";
+
+  showLogin();
+}
+
+// LOGIN
+function login(){
+  let u=document.getElementById("log-user").value;
+  let p=document.getElementById("log-pass").value;
+  let msg=document.getElementById("msg");
+
+  let users=JSON.parse(localStorage.getItem("users"))||[];
+
+  let valid=users.find(x=>x.u===u && x.p===p);
+
+  if(valid){
+    document.getElementById("auth").style.display="none";
+    document.getElementById("dashboard").style.display="block";
+
+    document.getElementById("user-name").innerText=u;
+    document.getElementById("profile-name").innerText=u;
+
+  }else{
+    msg.innerText="Invalid login";
+    msg.style.color="red";
+  }
+}
+
+// LOGOUT
+function logout(){
+  document.getElementById("dashboard").style.display="none";
+  document.getElementById("auth").style.display="block";
+}
+
+</script>
+
+</body>
+</html>

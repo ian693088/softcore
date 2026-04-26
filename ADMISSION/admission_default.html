@@ -1,0 +1,502 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Softcore University</title>
+  <style>
+    /* ===========================
+       Softcore University — Single File
+       HTML + CSS + JS (merged)
+       =========================== */
+    :root{
+      --primary-green:#2e7d32;
+      --cream:#fdf6e3;
+      --gold:#d4af37;
+      --ink:#222;
+      --muted:#666;
+      --shadow:rgba(0,0,0,0.12);
+      --glass: rgba(255,255,255,0.6);
+    }
+    /* ---------- Reset / Base ---------- */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:"Segoe UI",system-ui,Roboto,"Helvetica Neue",Arial,sans-serif;
+      background:var(--cream);
+      color:var(--ink);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+    a{color:inherit}
+    img{max-width:100%;display:block}
+    
+    /* ---------- Header ---------- */
+    header{
+      background:linear-gradient(180deg,var(--primary-green), #23632a);
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:14px 20px;
+      gap:16px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .brand img{
+      height:56px;
+      width:56px;
+      border-radius:10px;
+      background:#fff1;
+      padding:4px;
+      object-fit:cover;
+    }
+    header h1{
+      margin:0;font-size:1.1rem;line-height:1;
+      color:var(--gold);
+    }
+    header .tagline{
+      font-size:0.86rem;
+      opacity:0.95;
+      margin-top:4px;
+      color:#fff;
+      font-weight:500;
+    }
+
+    /* ---------- Navigation ---------- */
+    nav{
+      display:flex;
+      gap:14px;
+      align-items:center;
+      flex-wrap:nowrap;
+    }
+    nav a{
+      color:#fff;
+      text-decoration:none;
+      font-weight:600;
+      padding:8px 12px;
+      border-radius:8px;
+      white-space:nowrap;
+      transition:background .12s;
+    }
+    nav a:hover{background:rgba(255,255,255,0.08)}
+
+    .menu-toggle{
+      display:none;
+      flex-direction:column;
+      gap:4px;
+      cursor:pointer;
+      margin-left:8px;
+    }
+    .menu-toggle span{
+      width:22px;height:3px;background:#fff;border-radius:2px;
+      transition: all 0.3s ease;
+    }
+
+    /* ---------- Search ---------- */
+    .search-wrap{
+      margin:14px auto;
+      max-width:960px;
+      padding:0 18px;
+    }
+    .search-bar{
+      display:flex;
+      gap:8px;
+      border:2px solid var(--primary-green);
+      border-radius:30px;
+      overflow:hidden;
+      background:#fff;
+    }
+    .search-bar input{
+      flex:1;
+      border:0;
+      padding:12px 16px;
+      font-size:1rem;
+      outline:none;
+      background:transparent;
+    }
+    .search-bar button{
+      background:var(--primary-green);
+      color:#fff;
+      border:0;
+      padding:10px 18px;
+      cursor:pointer;
+      font-weight:700;
+    }
+    .search-info{
+      text-align:center;
+      margin-top:8px;
+      font-size:0.95rem;
+      color:var(--muted);
+      min-height:1.1rem;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero{position:relative;text-align:center;margin-top:10px}
+    .hero img{width:100%;height:420px;object-fit:cover;border-bottom:6px solid rgba(0,0,0,0.04)}
+    .hero-text{
+      position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+      background:linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.18));
+      color:#fff;padding:18px 22px;border-radius:10px;max-width:92%;
+    }
+    .hero-text h2{Margin:0 0 6px;font-size:1.6rem}
+    .hero-text p{margin:0 0 12px}
+    .cta{background:var(--gold);color:#222;padding:10px 16px;border-radius:8px;font-weight:800;text-decoration:none}
+
+    /* ---------- Layout ---------- */
+    .container{max-width:1200px;margin:34px auto;padding:0 20px 48px}
+    section h2{
+      text-align:center;color:var(--primary-green);
+      border-bottom:3px solid var(--gold);display:inline-block;margin:0 0 22px;padding-bottom:8px;font-size:1.2rem;
+    }
+
+    /* ---------- Cards & Sections ---------- */
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-bottom:32px}
+    .card{
+      background:#fff;border-radius:12px;padding:14px;box-shadow:0 6px 20px rgba(0,0,0,0.06);
+      text-align:center;transition:transform .13s ease,box-shadow .13s ease;
+    }
+    .card:hover{transform:translateY(-6px);box-shadow:0 12px 34px rgba(0,0,0,0.08)}
+    .card img{height:150px;object-fit:cover;border-radius:8px;margin-bottom:12px}
+    .card h3{margin:6px 0;font-size:1.05rem;color:var(--primary-green)}
+    .card p{color:var(--muted);margin:0;font-size:0.95rem}
+
+    .schools{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-bottom:32px}
+    .school-card{
+      position:relative;
+      overflow:visible;
+      background:linear-gradient(180deg,#fff,#fbfbfb);
+      border-radius:14px;padding:20px 16px 22px;text-align:center;
+      box-shadow:0 12px 36px rgba(0,0,0,0.06);
+      transition:transform .18s ease;
+      display:flex;flex-direction:column;align-items:center;gap:12px;
+    }
+    .school-card:hover{transform:translateY(-8px) scale(1.01)}
+    .school-thumb{
+      width:140px;height:140px;border-radius:18px;overflow:hidden;border:6px solid rgba(212,175,55,0.12);
+      display:inline-block;transform:rotate(-2deg);box-shadow:0 12px 24px rgba(0,0,0,0.08);
+    }
+    .school-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+    .school-card h3{margin:6px 0;color:var(--primary-green);font-size:1.08rem;font-weight:700}
+    .school-card p{color:var(--muted);font-size:0.95rem;margin:0 6px;text-align:center}
+    .school-meta{font-size:0.85rem;color:var(--muted);margin-top:6px}
+
+    .programmes-list{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:28px;
+    }
+    .prog-tile{
+      background:linear-gradient(180deg,#fff,#fcfcfc);border-radius:12px;padding:18px;
+      box-shadow:0 8px 22px rgba(0,0,0,0.06);border-left:6px solid var(--primary-green);
+      transition:transform .12s ease;
+    }
+    .prog-tile:hover{transform:translateY(-6px)}
+    .prog-title{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--primary-green);font-size:1.02rem}
+    .prog-list{margin-top:10px;color:var(--muted);line-height:1.6}
+    .prog-badge{background:var(--gold);color:#222;padding:6px 10px;border-radius:999px;font-weight:700;font-size:0.85rem}
+
+    .why-choose{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-bottom:28px}
+    .why-box{background:var(--cream);border-radius:10px;padding:18px;box-shadow:0 6px 18px rgba(0,0,0,0.04)}
+    .why-box h3{margin:0 0 8px 0;color:var(--primary-green)}
+    .why-box p{margin:0;color:var(--muted)}
+
+    .achievements{margin-bottom:32px}
+    .ach-hero{
+      display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:18px;
+      background:linear-gradient(90deg, rgba(46,125,50,0.06), rgba(212,175,55,0.03));
+      padding:16px;border-radius:12px;
+    }
+    .ach-hero .lead{flex:1}
+    .ach-hero h3{margin:0;color:var(--primary-green)}
+
+    .ach-list{display:flex;flex-direction:column;gap:18px;margin-top:12px}
+    .ach-card{
+      background:#fff;border-radius:12px;padding:16px;display:flex;gap:16px;align-items:flex-start;
+      box-shadow:0 8px 30px rgba(0,0,0,0.06);
+      transition:transform .12s;overflow:hidden;
+      flex-wrap:wrap;
+    }
+    .ach-card:hover{transform:translateY(-6px)}
+    .ach-photo{
+      width:280px;height:170px;border-radius:10px;flex:0 0 280px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,0.08);
+      border:4px solid rgba(212,175,55,0.08);
+    }
+    .ach-photo img{width:100%;height:100%;object-fit:cover;display:block}
+    .ach-content h4{margin:0 0 8px;font-size:1.1rem;color:var(--gold);font-weight:800}
+    .ach-content p{margin:0;color:var(--muted);font-size:0.98rem}
+
+    .notice-events{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:36px}
+    .notice,.events{background:#fff;padding:18px;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,0.05)}
+    .notice h3,.events h3{color:var(--primary-green);margin-top:0}
+    .notice ul,.events ul{margin:8px 0 0 20px;color:var(--muted)}
+    .notice li,.events li{margin-bottom:6px}
+
+    .extras{display:grid;grid-template-columns:1fr 280px;gap:18px;margin-bottom:36px}
+    .newsletter{background:#fff;padding:18px;border-radius:12px;box-shadow:0 8px 26px rgba(0,0,0,0.06)}
+    .newsletter input{width:100%;padding:12px;border-radius:8px;border:1px solid #eee;margin-top:10px}
+    .newsletter button{margin-top:10px;padding:10px 14px;border-radius:8px;background:var(--primary-green);color:#fff;border:0;cursor:pointer}
+    .side-card{background:linear-gradient(180deg,#fff,#fbfbfb);padding:14px;border-radius:12px;box-shadow:0 8px 26px rgba(0,0,0,0.06)}
+    .quick-links a{display:block;padding:8px 6px;color:var(--primary-green);text-decoration:none;font-weight:600}
+    .contact p{margin:6px 0;color:var(--muted)}
+
+    /* Highlight for search results */
+    .highlight{
+      outline:3px solid var(--gold);
+      box-shadow:0 12px 30px rgba(212,175,55,0.14);
+      transform:translateY(-4px);
+      transition:transform .12s ease,box-shadow .12s ease;
+    }
+
+    /* ---------- Footer ---------- */
+    footer{background:#123b21;color:#fff;padding:20px;text-align:center}
+    footer p{margin:6px 0;color:var(--gold);font-weight:700}
+
+    /* ---------- Responsive ---------- */
+    @media(max-width:980px){
+      .extras{grid-template-columns:1fr}
+      .notice-events{grid-template-columns:1fr}
+      .ach-hero{flex-direction:column;align-items:flex-start}
+      header{flex-direction:column;align-items:flex-start;gap:10px;padding:18px}
+      /* Make nav float on mobile: hidden by default, becomes a floating panel when toggled */
+      nav{
+        display:none;
+        position:fixed;
+        right:16px;
+        bottom:16px;
+        z-index:1200;
+        flex-direction:column;
+        gap:10px;
+        align-items:flex-end;
+        background:linear-gradient(180deg, rgba(46,125,50,0.98), rgba(35,99,42,0.98));
+        padding:10px;
+        border-radius:14px;
+        box-shadow:0 12px 40px rgba(0,0,0,0.25);
+        transform-origin:100% 100%;
+      }
+      /* Make each link full-width inside the floating panel (stacked) */
+      nav a{
+        display:block;
+        padding:10px 14px;
+        border-radius:10px;
+        background:transparent;
+        text-align:right;
+      }
+      nav a:hover{background:rgba(255,255,255,0.08)}
+      .menu-toggle{display:flex}
+      /* Slightly offset when many items to avoid covering content edge */
+      @supports (backdrop-filter: blur(4px)) {
+        nav{background:rgba(34,100,35,0.6);backdrop-filter:blur(6px);}
+      }
+    }
+    @media(max-width:700px){
+      .hero img{height:260px}
+      .school-thumb{width:110px;height:110px}
+      .ach-card{flex-direction:column;align-items:center}
+      .ach-photo{width:100%;height:240px;flex:1 1 auto}
+      .ach-content{text-align:left}
+      .ach-content h4{font-size:1.05rem}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+        <img alt="Softcore University Logo" height="628" src="../IMAGES/logo%20(2).png" width="565">
+      <div>
+        <h1>Softcore University</h1>
+        <div class="tagline">Empowering Minds, Building Futures</div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="main-nav" aria-label="Primary navigation">
+        <a class="auto-style4" href="../index.html">Home</a>
+        <a class="auto-style4" href="../ABOUT/about_default.html">About</a>
+        <a class="auto-style4" href="../ACADEMICS/academics_default.html">Academics</a>
+        <a class="auto-style4" href="admission_default.html">Admission</a>
+        <a class="auto-style4" href="../PORTAL/portal_default.html">Portal</a>
+        <a class="auto-style4" href="../LOCATION/location_default.html">Location</a>
+        <a class="auto-style4" href="../CONTACT/contact_default.html">Contact</a>
+    </nav>
+
+    <!-- Hamburger -->
+    <div class="menu-toggle" id="menu-toggle" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+  </header>
+
+  <!-- SEARCH -->
+  <div class="search-wrap">
+    <div class="search-bar" role="search" aria-label="Search site content">
+      <input id="search-input" type="search" placeholder="Search the site (e.g. Library, Engineering, Apply)" aria-label="Search input">
+      <button id="search-btn" aria-label="Search button" title="Search">
+        🔍
+      </button>
+    </div>
+    <div class="search-info" id="search-info"></div>
+  </div>
+
+  <!-- MAIN -->
+  <main class="container">
+    <!-- CAMPUS HIGHLIGHTS / ADMISSIONS -->
+    <section aria-labelledby="campus-highlights">
+      <h2 id="campus-highlights">🌿 Admissions</h2>
+      <br><span class="auto-style5">Join Softcore University and Become part
+of a vibrant academic community. Our admission process is designed to be
+transparent, supportive, and student focused</span>
+    </section>
+
+    <!-- SCHOOLS -->
+    <section aria-labelledby="our-schools">
+      <h2 id="our-schools">&nbsp;</h2>
+      <div class="schools" id="schools">
+        <div class="school-card">
+            <h3 style="margin: 10px 0px; color: rgb(51, 51, 51); font-family: Arial, sans-serif;">📑 Application Requirements</h3>
+            <h3 style="margin: 10px 0px; color: rgb(51, 51, 51); font-family: &quot;Segoe UI&quot;, sans-serif; font-size: 1rem; font-weight: 400;">
+              <span>Completed application form</span><br>
+              <span>Academic transcripts</span><br>
+              <span>National ID/Passport</span><br>
+              <span>Two recommendation letters</span>
+            </h3>
+        </div>
+        <div class="school-card">
+            <h3 style="margin: 10px 0px; color: rgb(51, 51, 51); font-family: Arial, sans-serif;">🎓 Programs Offered</h3>
+            <h3 style="margin: 10px 0px; color: rgb(51, 51, 51); font-family: &quot;Segoe UI&quot;, sans-serif; font-size: 1rem; font-weight: 400;">
+              <span>Undergraduate Degrees</span><br>
+              <span>Postgraduate Studies</span><br>
+              <span>Diploma courses</span>
+            </h3>
+        </div>
+        <div class="school-card">
+            <h3 style="margin: 10px 0px; color: rgb(51, 51, 51); font-family: Arial, sans-serif;">⏰ Important Deadlines</h3>
+            <h3 style="margin: 10px 0px; color: rgb(51, 51, 51); font-family: &quot;Segoe UI&quot;, sans-serif; font-size: 1rem; font-weight: 400;">
+              <span>Applications open: January 15</span><br>
+              <span>Early decision: March 30</span><br>
+              <span>Regular admission: June 15</span>
+            </h3>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXTRAS -->
+    <section aria-labelledby="extras">
+        <div class="extras">
+        <aside class="side-card">
+          <div class="quick-links"><strong>Quick Links</strong>
+              <a href="form/form_default.html">Apply Now</a>
+              <a href="schedule/schedule_default.html">Academic Calender</a>
+              <a href="../PORTAL/portal_default.html">Student Portal</a>
+              <a href="../CONTACT/contact_default.html">Contact and support</a>
+          </div>
+          <div style="height:12px"></div>
+          <div class="contact">
+            <strong>Contact</strong>
+            <p style="color:var(--muted)">Admissions: admissions@softcore.edu</p>
+            <p style="color:var(--muted)">Phone: +123 456 7890</p>
+            <p style="color:var(--muted)">Campus: 12 University Road</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2026 Softcore University | All Rights Reserved</p>
+    <p>Follow us: Facebook | Twitter | LinkedIn</p>
+  </footer>
+
+  <script>
+    // ==================== MOBILE NAVIGATION ====================
+    const menuToggle = document.getElementById('menu-toggle');
+    const mainNav = document.getElementById('main-nav');
+
+    menuToggle.addEventListener('click', () => {
+      if (mainNav.style.display === 'flex') {
+        mainNav.style.display = 'none';
+      } else {
+        mainNav.style.display = 'flex';
+      }
+    });
+
+    // Close menu when clicking a link (better UX on mobile)
+    mainNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth <= 980) {
+          mainNav.style.display = 'none';
+        }
+      });
+    });
+
+    // ==================== SEARCH FUNCTIONALITY ====================
+    const searchInput = document.getElementById('search-input');
+    const searchBtn = document.getElementById('search-btn');
+    const searchInfo = document.getElementById('search-info');
+    const schoolCards = document.querySelectorAll('.school-card');
+
+    function performSearch() {
+      const term = searchInput.value.toLowerCase().trim();
+      
+      // Remove previous highlights
+      document.querySelectorAll('.highlight').forEach(el => {
+        el.classList.remove('highlight');
+      });
+
+      if (term === '') {
+        searchInfo.textContent = '';
+        return;
+      }
+
+      let matches = 0;
+
+      schoolCards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        if (text.includes(term)) {
+          card.classList.add('highlight');
+          matches++;
+          
+          // Scroll to first match
+          if (matches === 1) {
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }
+      });
+
+      // Show feedback
+      if (matches > 0) {
+        searchInfo.innerHTML = `Found <strong>${matches}</strong> matching section${matches > 1 ? 's' : ''}`;
+      } else {
+        searchInfo.textContent = 'No matching content found';
+      }
+    }
+
+    // Search on button click
+    searchBtn.addEventListener('click', performSearch);
+
+    // Live search as you type (with small delay)
+    let timeout;
+    searchInput.addEventListener('input', () => {
+      clearTimeout(timeout);
+      timeout = setTimeout(performSearch, 300);
+    });
+
+    // Allow pressing Enter in search box
+    searchInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        performSearch();
+      }
+    });
+
+    // Close mobile menu when resizing to desktop
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 980) {
+        mainNav.style.display = '';
+      }
+    });
+  </script>
+</body>
+</html>
